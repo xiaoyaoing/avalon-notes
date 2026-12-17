@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="326" height="42" viewBox="0 0 326 42" shape-rendering="crispEdges">
+  <defs>
+    <g id="bulb">
+      <path fill="#7d4651" d="M2 0h5v4h2v8H7v2H2v-2H0V4h2z"/>
+      <path fill="currentColor" d="M2 5h5v7H2z"/>
+      <path fill="#fffbe9" d="M2 5h2v4H2z"/>
+    </g>
+    <g id="star">
+      <path fill="#a8525d" d="M6 0h4v4h2v2h4v4h-3v6h-3v-2H6v2H3v-6H0V6h4V4h2z"/>
+      <path fill="#ffe485" d="M7 2h2v5h5v2h-3v4H9v-1H7v1H5V9H2V7h5z"/>
+    </g>
+  </defs>
+  <path d="M0 0h10v4h13v3h16v3h20v2h45v-2h20V7h16V4h13V0h20v4h13v3h16v3h20v2h45v-2h20V7h16V4h13V0h10" stroke="#985767" fill="none" stroke-width="2.5"/>
+  <use href="#bulb" color="#fff5b3" x="12" y="4"/>
+  <use href="#bulb" color="#fd687e" x="43" y="10"/>
+  <use href="#star" x="75" y="12"/>
+  <use href="#bulb" color="#6fd9bf" x="113" y="10"/>
+  <use href="#bulb" color="#fff4da" x="144" y="4"/>
+  <use href="#bulb" color="#ff768d" x="175" y="4"/>
+  <use href="#bulb" color="#fff38a" x="206" y="10"/>
+  <use href="#star" x="238" y="12"/>
+  <use href="#bulb" color="#fff4da" x="276" y="10"/>
+  <use href="#bulb" color="#6fd9bf" x="307" y="4"/>
+</svg>
