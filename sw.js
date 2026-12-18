@@ -1,5 +1,5 @@
-const version = "efc037190e9125"
-const files = ["app.webmanifest","assets/index-BLokaw4w.js","assets/index-w6bePNju.css","avalon-qr.png","icon-192.png","icon-512.png","icon.svg","index.html","lights.svg","snow.svg","winter.jpg"]
+const version = "b91beb543deadd"
+const files = ["app.webmanifest","assets/index-BN9qwdhE.js","assets/index-DWZ3RcVF.css","avalon-qr.png","icon-192.png","icon-512.png","icon.svg","index.html","lights.svg","roles/assassin.png","roles/loyal.png","roles/merlin.png","roles/minion.png","roles/mordred.png","roles/morgana.png","roles/oberon.png","roles/percival.png","seat-me.png","snow.svg","winter.jpg"]
 const root = self.registration.scope
 const prefix = 'avalon-notes:' + root + ':'
 const cacheName = prefix + version

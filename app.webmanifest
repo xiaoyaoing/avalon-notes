@@ -1,6 +1,6 @@
 {
-  "name": "阿瓦隆手记",
-  "short_name": "阿瓦隆手记",
+  "name": "小鹿阿瓦隆",
+  "short_name": "小鹿阿瓦隆",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
