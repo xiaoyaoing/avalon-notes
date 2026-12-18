@@ -1,10 +1,11 @@
-const version = "1100d3a8167759"
+const version = "9118b7d4e0ab50"
 const files = ["app.webmanifest","assets/index-CWrDxy74.css","assets/index-D5QhBfYA.js","avalon-qr.png","icon-192.png","icon-512.png","icon.svg","index.html","lights.svg","snow.svg","winter.jpg"]
 const root = self.registration.scope
 const prefix = 'avalon-notes:' + root + ':'
 const cacheName = prefix + version
 const urls = files.map(file => new URL(file, root).href)
 const home = new URL('index.html', root).href
+const assets = new URL('assets/', root).href
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -17,8 +18,15 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     await self.clients.claim()
-    const keys = await caches.keys()
-    await Promise.all(keys.filter(key => key.startsWith(prefix) && key !== cacheName).map(key => caches.delete(key)))
+    // A navigation handled by the previous worker can still be loading its
+    // fingerprinted bundles when this worker claims the page.
+    const older = (await caches.keys()).filter(key => key.startsWith(prefix) && key !== cacheName)
+    // An interrupted install can leave an empty cache behind.
+    let keptPrevious = false
+    for (const key of older.reverse()) {
+      if (!keptPrevious && await caches.match(home, { cacheName: key })) keptPrevious = true
+      else await caches.delete(key)
+    }
   })())
 })
 
@@ -27,12 +35,17 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url)
   url.search = ''
   const target = url.href === root ? home : url.href
-  if (!urls.includes(target)) return
+  if (!urls.includes(target)) {
+    if (target.startsWith(assets) && /\.(js|css)$/.test(target)) {
+      event.respondWith(caches.match(target).then(saved => saved || fetch(event.request)))
+    }
+    return
+  }
   event.respondWith((async () => {
     const cache = await caches.open(cacheName)
     if (event.request.mode === 'navigate') {
       try {
-        const response = await fetch(event.request, { signal: AbortSignal.timeout(3500) })
+        const response = await fetch(event.request, { cache: 'no-cache', signal: AbortSignal.timeout?.(3500) })
         if (response.ok) return response
       } catch { /* Treat a stalled or offline connection as a request for the cached copy. */ }
     }
